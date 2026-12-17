@@ -1,0 +1,39 @@
+[profile.default]
+src = "src"
+test = "test"
+out = "out"
+libs = ["lib"]
+remappings = [
+  "forge-std/=lib/forge-std/src/",
+  "@openzeppelin/contracts/=lib/openzeppelin-contracts/contracts/",
+  "v4-core/=lib/v4-core/src/",
+  "solmate/=lib/solmate/",
+]
+# One compiler for everything: the v4 PoolManager test artifact has an exact 0.8.26 pragma, and a single
+# version keeps unit, invariant and fork runs on the same bytecode as the deployed contracts.
+solc_version = "0.8.26"
+evm_version = "cancun"
+via_ir = true
+optimizer = true
+optimizer_runs = 200
+ignored_error_codes = [6335, 2394, 2018, 5667]
+# the deterministic deep run needs far more than the default test gas
+gas_limit = 9223372036854775807
+fs_permissions = []
+ffi = false
+
+[fuzz]
+runs = 256
+
+[invariant]
+runs = 128
+depth = 120
+fail_on_revert = false
+show_metrics = true
+
+# Fork tests read FORK_RPC_4663, FORK_RPC_42161 and FORK_RPC_8453 and skip when they are unset.
+[profile.fork]
+match_path = "test/fork/*"
+
+[lint]
+lint_on_build = false

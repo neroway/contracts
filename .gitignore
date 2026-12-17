@@ -1,0 +1,9 @@
+node_modules/
+out/
+cache/
+dist/
+.next/
+*.tsbuildinfo
+next-env.d.ts
+web/public/engine/
+.env
